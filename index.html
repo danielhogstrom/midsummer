@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MidsommarOps™</title>
+
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --blue: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin-top: 8px;
+    opacity: .8;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.service {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.03);
+}
+
+.status-green {
+    color: var(--green);
+}
+
+.status-yellow {
+    color: var(--yellow);
+}
+
+.status-red {
+    color: var(--red);
+}
+
+.big-button {
+    width: 100%;
+    padding: 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: var(--blue);
+    color: white;
+    margin-bottom: 16px;
+}
+
+.big-button:hover {
+    opacity: .9;
+}
+
+.output {
+    background: #020617;
+    padding: 12px;
+    border-radius: 8px;
+    min-height: 80px;
+}
+
+.incidents {
+    height: 350px;
+    overflow-y: auto;
+    font-family: monospace;
+    background: #020617;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.incident {
+    margin-bottom: 8px;
+}
+
+.index {
+    text-align: center;
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+.index-label {
+    text-align: center;
+    opacity: .8;
+}
+
+.actions button {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+footer {
+    padding: 16px;
+}
+
+@media(max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🚀 MidsommarOps™</h1>
+    <p>Autonom Plattform för Firandeorkestrering</p>
+</header>
+
+<div class="grid">
+
+    <div class="card">
+        <h2>Tjänster</h2>
+
+        <div id="services"></div>
+    </div>
+
+    <div class="card">
+
+        <button class="big-button" onclick="automate()">
+            AUTOMATISERA MIDSOMMAR
+        </button>
+
+        <div class="output" id="output">
+            Systemet väntar på automatisering...
+        </div>
+
+        <hr>
+
+        <h3>MidsommarAI™ rekommenderar</h3>
+        <p id="recommendation"></p>
+
+        <hr>
+
+        <div class="index-label">MIDSOMMARINDEX™</div>
+        <div class="index" id="index">92%</div>
+    </div>
+
+    <div class="card">
+        <h2>Incidentflöde</h2>
+
+        <div class="incidents" id="incidents"></div>
+    </div>
+
+</div>
+
+<div class="grid">
+
+    <div class="card actions">
+        <h2>Driftåtgärder</h2>
+
+        <button onclick="action('weather')">
+            ☀️ Starta om vädret
+        </button>
+
+        <button onclick="action('guest')">
+            👤 Starta om gäst
+        </button>
+
+        <button onclick="action('flowers')">
+            🌸 Distribuera blomsterkrans
+        </button>
+
+        <button onclick="action('potato')">
+            🥔 Nödåterställ potatis
+        </button>
+
+    </div>
+
+    <div class="card">
+        <h2>Driftstatistik</h2>
+
+        <p>Aktiva gäster: <span id="guests"></span></p>
+        <p>Snaps/minut: <span id="snaps"></span></p>
+        <p>Väderdiskussioner: <span id="weatherTalk"></span></p>
+        <p>Myggor online: <span id="mosquitos"></span></p>
+    </div>
+
+</div>
+
+<footer>
+    Tillgänglighet: 99,95%*<br>
+    <small>*Beräknat mellan regnskurarna.</small>
+</footer>
+
+<script>
+
+const services = [
+    "Silltjänsten",
+    "Potatisklustret",
+    "Jordgubbsplattformen",
+    "Dansmotorn",
+    "Vädertjänsten"
+];
+
+const automateMessages = [
+    "Distribuerar jordgubbar...",
+    "Optimerar sillflöden...",
+    "Skalar upp danskapacitet...",
+    "Migrerar snaps till nästa generation...",
+    "Containrar blomsterkransar...",
+    "Kalibrerar grodnivåer...",
+    "Synkroniserar sommarkänsla...",
+    "Installerar midsommarpatch 2026.1...",
+    "Ersätter manuellt firande med AI..."
+];
+
+const recommendations = [
+    "Öka redundansen i sillagret.",
+    "Två ytterligare jordgubbsinstanser krävs.",
+    "Omstart av dansmodul rekommenderas.",
+    "Risken för spontansång uppskattas till 94%.",
+    "Överväg katastrofåterställning av potatis.",
+    "Systemet saknar tillräcklig mängd gräsmatta."
+];
+
+const incidents = [
+    "[INFO] Potatisklustret synkroniserat.",
+    "[INFO] Diskussion om vädret initierad.",
+    "[INFO] Diskussion om vädret fortsätter.",
+    "[VARNING] Myggtrafik över rekommenderad nivå.",
+    "[KRITISK] Majstång ej nåbar.",
+    "[KRITISK] Okänd farbror har tagit över ljudsystemet.",
+    "[LÖST] Regn skylls nu på Danmark.",
+    "[VARNING] Gäst #7 sjunger utan tillstånd.",
+    "[LÖST] Farbror accepterad som systemkomponent."
+];
+
+function random(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function renderServices(){
+
+    const container = document.getElementById("services");
+
+    container.innerHTML = "";
+
+    services.forEach(service=>{
+
+        const r = Math.random();
+
+        let cls = "status-green";
+        let text = "Driftklar";
+
+        if(r > 0.6){
+            cls = "status-yellow";
+            text = "Begränsad funktionalitet";
+        }
+
+        if(r > 0.85){
+            cls = "status-red";
+            text = "Kritisk";
+        }
+
+        container.innerHTML += `
+            <div class="service">
+                <span>${service}</span>
+                <span class="${cls}">${text}</span>
+            </div>
+        `;
+    });
+}
+
+function addIncident(message){
+
+    const container = document.getElementById("incidents");
+
+    const div = document.createElement("div");
+
+    div.className = "incident";
+
+    const time = new Date().toLocaleTimeString("sv-SE");
+
+    div.textContent = `${time} ${message}`;
+
+    container.prepend(div);
+}
+
+function automate(){
+
+    document.getElementById("output").textContent =
+        random(automateMessages);
+
+    addIncident(random(incidents));
+
+    updateIndex();
+}
+
+function updateIndex(){
+
+    const value = Math.floor(Math.random()*40)+60;
+
+    document.getElementById("index").textContent =
+        value + "%";
+}
+
+function action(type){
+
+    const responses = {
+        weather: [
+            "Omstart misslyckades. Vädret körs utanför vår kontroll.",
+            "Vädret svarar inte på ping."
+        ],
+        guest: [
+            "Gäst omstartad. Minnet av karaoken kvarstår.",
+            "Gäst återställd till fabriksinställningar."
+        ],
+        flowers: [
+            "Blomsterkrans distribuerad till produktion.",
+            "Distribution misslyckades. Blommor uppätna av get."
+        ],
+        potato: [
+            "Potatis återställd från säkerhetskopia.",
+            "Katastrofåterställning lyckades."
+        ]
+    };
+
+    document.getElementById("output").textContent =
+        random(responses[type]);
+
+    addIncident("[INFO] Driftåtgärd genomförd.");
+}
+
+function refreshStats(){
+
+    document.getElementById("guests").textContent =
+        Math.floor(Math.random()*25)+5;
+
+    document.getElementById("snaps").textContent =
+        (Math.random()*4).toFixed(1);
+
+    document.getElementById("weatherTalk").textContent =
+        Math.floor(Math.random()*100);
+
+    document.getElementById("mosquitos").textContent =
+        Math.floor(Math.random()*20000);
+}
+
+renderServices();
+refreshStats();
+updateIndex();
+
+document.getElementById("recommendation").textContent =
+    random(recommendations);
+
+setInterval(()=>{
+    renderServices();
+    refreshStats();
+    addIncident(random(incidents));
+    document.getElementById("recommendation").textContent =
+        random(recommendations);
+}, 5000);
+
+</script>
+
+</body>
+</html>
